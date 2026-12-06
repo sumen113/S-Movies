@@ -1,36 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="green">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>S-Movies</title>
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="icon" href="/favicon.png" type="image/x-icon">
-    <style>
-      html, body {
-        overflow: hidden;
-        height: 100%;
-      }
-    </style>
-    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      // colour theme and motion setting saved by the browse page
+      (function () {
+        try {
+          var t = localStorage.getItem("smovies_theme");
+          if (t) document.documentElement.dataset.theme = t;
+          if (localStorage.getItem("smovies_motion") === "off") document.documentElement.dataset.motion = "off";
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
-    <main>
-      <div>
-        <div style="height: 2vh;"></div>
-        <label for="player-source" style="position: relative; z-index: 50;">
-          choose a movie source:
-        </label>
-        <select id="player-source" style="position: relative; z-index: 50;">
+  <body class="player-page">
+    <header class="player-top">
+      <a class="btn" href="/" id="back">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        Back
+      </a>
+      <div class="sp">
+        <label for="player-source">Source</label>
+        <select id="player-source">
           <option value="2embed">moviesapi</option>
           <option value="moviesapi.club">netembed</option>
           <option value="streamlink">multiembed</option>
           <option value="embed.su">embed.su</option>
           <option value="vidsrc">player.embed</option>
         </select>
-        
       </div>
+    </header>
+    <main class="player-box">
       <div id="player-container">
         <h1>Loading...</h1>
       </div>
