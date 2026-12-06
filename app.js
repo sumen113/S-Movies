@@ -75,10 +75,10 @@
   function toggleSaved(m) {
     if (isSaved(m.id)) {
       saved = saved.filter((x) => x.id !== m.id);
-      toast("Removed from My list");
+      toast("removed from your list");
     } else {
       saved = [slim(m), ...saved];
-      toast("Added to My list");
+      toast("added to your list");
     }
     store.set("smovies_list", saved);
     syncSaved();
@@ -338,7 +338,7 @@
   function StateBox(title, text, action) {
     return h("div", { class: "state" }, h("h2", { text: title }), h("p", { text }), action || null);
   }
-  const retryBtn = (fn) => h("button", { type: "button", class: "btn primary", onclick: fn, text: "Try again" });
+  const retryBtn = (fn) => h("button", { type: "button", class: "btn primary", onclick: fn, text: "try again" });
 
   // ---------- views ----------
   function setView(v) {
@@ -416,7 +416,7 @@
       syncSaved();
     } catch {
       if (id !== renderId) return;
-      view.replaceChildren(StateBox("Couldn't load movies", "Check your connection and try again.", retryBtn(renderBrowse)));
+      view.replaceChildren(StateBox("couldnt load movies", "check your wifi and try again", retryBtn(renderBrowse)));
     }
   }
 
@@ -479,7 +479,7 @@
             ? h("button", { type: "button", class: "btn", text: "Show more", onclick: () => { page++; load(); } })
             : null
         );
-        if (!grid.children.length) grid.replaceWith(StateBox("Nothing here", "No movies matched this genre."));
+        if (!grid.children.length) grid.replaceWith(StateBox("nothing here", "no movies in this genre"));
       } catch {
         if (id !== renderId) return;
         if (page === 1) grid.replaceChildren();
@@ -515,7 +515,7 @@
         if (!grid.children.length)
           view.replaceChildren(
             h("div", { class: "bar-tools" }, h("h2", { text: `Results for “${q}”` })),
-            StateBox("No movies found", "Check the spelling, or try fewer words.")
+            StateBox("no movies found", "check the spelling or try fewer words")
           );
       } catch {
         if (id !== renderId) return;
@@ -542,8 +542,8 @@
     } else {
       out.push(
         StateBox(
-          "Your list is empty",
-          "Press + on any poster to keep it here. It stays on this device.",
+          "your list is empty",
+          "press + on any poster to save it here. it stays on this device",
           h("button", { type: "button", class: "btn primary", text: "Browse movies", onclick: () => setView("browse") })
         )
       );
@@ -584,7 +584,7 @@
       })
       .catch(() => {
         if (my === openId)
-          sheet.append(h("div", { class: "block", style: "padding:0 2rem 2rem" }, StateBox("Couldn't load the details", "You can still watch it.", retryBtn(() => openMovie(m)))));
+          sheet.append(h("div", { class: "block", style: "padding:0 2rem 2rem" }, StateBox("couldnt load the details", "you can still watch it", retryBtn(() => openMovie(m)))));
       });
     sheet.querySelector(".sheet-close")?.focus({ preventScroll: true });
   }
@@ -681,7 +681,7 @@
         d?.tagline ? h("p", { class: "tagline", text: d.tagline }) : null,
         meta,
         tags,
-        h("p", { class: "overview", text: m.overview || (d ? "No description yet." : "Loading…") }),
+        h("p", { class: "overview", text: m.overview || (d ? "no description yet" : "Loading…") }),
         h(
           "div",
           { class: "actions" },
@@ -719,7 +719,7 @@
                   )
                 )
               )
-            : h("p", { class: "where-note", text: "No listings for your region yet." }),
+            : h("p", { class: "where-note", text: "no listings for your region yet" }),
           h(
             "p",
             { class: "where-note" },
