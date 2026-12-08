@@ -29,11 +29,12 @@
       <div class="sp">
         <label for="player-source">Source</label>
         <select id="player-source">
-          <option value="vidsrc">moviesapi</option>
-          <option value="moviesapi.club">netembed</option>
-          <option value="streamlink">multiembed</option>
-          <option value="embed.su">embed.su</option>
-          <option value="2embed">player.embed</option>
+          <option value="embedmaster">embedmaster</option>
+          <option value="vidapi">vidapi</option>
+          <option value="primesrc">primesrc</option>
+          <option value="vidsrc">vidsrc</option>
+          <option value="2embed">2embed</option>
+          <option value="multiembed">multiembed</option>
         </select>
       </div>
     </header>
@@ -55,18 +56,18 @@
           iframe.allow = "autoplay; fullscreen";
           iframe.allowfullscreen = true;
 
-          if (source === "streamlink") {
+          if (source === "vidapi") {
+            iframe.src = `https://vaplayer.ru/embed/movie/${tmdbId}?skin=netflix&color=10b981`;
+          } else if (source === "primesrc") {
+            iframe.src = `https://primesrc.me/embed/movie?tmdb=${tmdbId}`;
+          } else if (source === "embedmaster") {
+            iframe.src = `https://embedmaster.link/movie/${tmdbId}?skin=onyx&welcome_page=off&autoplay=true`;
+          } else if (source === "multiembed") {
             iframe.src = `https://multiembed.mov/?video_id=${tmdbId}&tmdb=1`;
-          } else if (source === "embed.su") {
-            iframe.src = `https://embed.su/embed/movie/${tmdbId}`;
-          } else if (source === "moviesapi.club") {
-            iframe.src = `https://play.netembed.co/movie.php?id=${tmdbId}`;
-          } else if (source === "mkvembed") {
-            iframe.src = `https://mkvembed.com/embed/${tmdbId}`;
           } else if (source === "vidsrc") {
             iframe.src = `https://vidsrc.sh/embed/movie/${tmdbId}`;
           } else if (source === "2embed") {
-            iframe.src = `https://moviesapi.to/movie/${tmdbId}`;
+            iframe.src = `https://www.2embed.cc/embed/${tmdbId}`;
           }
 
           playerContainer.innerHTML = "";
